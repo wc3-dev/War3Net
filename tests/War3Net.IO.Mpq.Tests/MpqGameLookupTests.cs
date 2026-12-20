@@ -98,6 +98,7 @@ namespace War3Net.IO.Mpq.Tests
 
             Assert.IsFalse(archive.FileExists(junk));
             Assert.AreEqual(-1, archive.FindHashIndex(junk, MpqLocale.Neutral));
+            Assert.IsTrue(archive.EnumerateHashes().All(hash => archive[(int)hash.BlockIndex] is not null));
 
             using var rebuiltStream = new MemoryStream();
             new MpqArchiveBuilder(archive).SaveTo(rebuiltStream, Options(), leaveOpen: true);
