@@ -9,6 +9,7 @@ global using Microsoft.VisualStudio.TestTools.UnitTesting;
 global using War3Net.Build.Extensions;
 global using War3Net.Build.Info;
 global using War3Net.Build.Script;
+global using War3Net.Build.Widget;
 global using War3Net.CodeAnalysis;
 global using War3Net.CodeAnalysis.Jass;
 global using War3Net.CodeAnalysis.Jass.Syntax;

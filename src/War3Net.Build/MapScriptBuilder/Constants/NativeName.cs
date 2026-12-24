@@ -20,7 +20,6 @@
             internal const string ChooseRandomNPBuilding = "ChooseRandomNPBuilding";
             internal const string Condition = "Condition";
             internal const string ConditionalTriggerExecute = "ConditionalTriggerExecute";
-            internal const string ConvertItemType = "ConvertItemType";
             internal const string ConvertPlayerColor = "ConvertPlayerColor";
             internal const string CreateCameraSetup = "CreateCameraSetup";
             internal const string CreateDeadDestructable = "CreateDeadDestructable";

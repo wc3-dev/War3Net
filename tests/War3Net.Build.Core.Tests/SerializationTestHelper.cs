@@ -40,6 +40,36 @@ namespace War3Net.Build.Core.Tests
             StreamAssert.AreEqual(expectedStream, actualStream, true, false);
         }
 
+        /// <summary>
+        /// Asserts that the file is written back byte for byte, both as it was read and by way of JSON with enums as numbers and as strings.
+        /// </summary>
+        /// <returns>The file as it was read.</returns>
+        internal static TFile AssertRoundTrip(byte[] input)
+        {
+            using var reader = new BinaryReader(new MemoryStream(input));
+            var file = (TFile)_binaryReadMethod.Invoke(null, new object?[] { reader })!;
+            CollectionAssert.AreEqual(input, Write(file));
+
+            foreach (var useStringEnumConverter in new[] { false, true })
+            {
+                var options = GetJsonSerializerOptions(useStringEnumConverter);
+                var json = JsonSerializer.Serialize(file, options);
+                CollectionAssert.AreEqual(input, Write(JsonSerializer.Deserialize<TFile>(json, options)!), json);
+            }
+
+            return file;
+        }
+
+        internal static byte[] Write(TFile file)
+        {
+            using var stream = new MemoryStream();
+            using var writer = new BinaryWriter(stream);
+            _binaryWriteMethod.Invoke(null, new object?[] { writer, file });
+            writer.Flush();
+
+            return stream.ToArray();
+        }
+
         private static JsonSerializerOptions GetJsonSerializerOptions(bool useStringEnumConverter)
         {
             var options = new JsonSerializerOptions

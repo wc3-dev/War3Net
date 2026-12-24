@@ -15,7 +15,7 @@
         internal void GetFrom(JsonElement jsonElement, MapWidgetsFormatVersion formatVersion, MapWidgetsSubVersion subVersion, bool useNewFormat)
         {
             Level = jsonElement.GetInt32(nameof(Level));
-            Class = jsonElement.GetByte<ItemClass>(nameof(Class));
+            Class = jsonElement.GetByteRaw<ItemClass>(nameof(Class));
         }
 
         internal void ReadFrom(ref Utf8JsonReader reader, MapWidgetsFormatVersion formatVersion, MapWidgetsSubVersion subVersion, bool useNewFormat)

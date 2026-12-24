@@ -36,7 +36,7 @@
                                 VariableName.ItemId,
                                 JassExpression.InvokeSpaced(
                                     NativeName.ChooseRandomItemEx,
-                                    JassExpression.Invoke(NativeName.ConvertItemType, JassLiteral.Int((int)randomUnitAny.Class)),
+                                    randomUnitAny.Class.GetVariableName(),
                                     JassLiteral.Int(randomUnitAny.Level)));
 
                             break;
@@ -53,7 +53,7 @@
                                 var itemIdExpression = RandomItemProvider.IsRandomItem(randomItem.UnitId, out var itemClass, out var level)
                                     ? JassExpression.Invoke(
                                         NativeName.ChooseRandomItemEx,
-                                        JassExpression.Invoke(NativeName.ConvertItemType, JassLiteral.Int((int)itemClass)),
+                                        itemClass.GetVariableName(),
                                         JassLiteral.Int(level))
                                     : JassLiteral.FourCC(randomItem.UnitId);
 

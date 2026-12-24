@@ -10,7 +10,7 @@
         internal void ReadFrom(BinaryReader reader, MapWidgetsFormatVersion formatVersion, MapWidgetsSubVersion subVersion, bool useNewFormat)
         {
             Level = reader.ReadInt24();
-            Class = reader.ReadByte<ItemClass>();
+            Class = (ItemClass)reader.ReadByte();
         }
 
         internal override void WriteTo(BinaryWriter writer, MapWidgetsFormatVersion formatVersion, MapWidgetsSubVersion subVersion, bool useNewFormat)

@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `MapScriptBuilder.Build` throws an `InvalidOperationException` when the map has no info (`war3map.w3i`) or no environment (`war3map.w3e`). It used to write `config` without `main` for a map with no environment, a script the game does not load (it crashes before the load screen), and nothing for a map with no info.
 
+### Fixed
+
+- `CreateAllItems` creates a random item of the class that World Editor gave it, and names the class as World Editor does: `ITEM_TYPE_PERMANENT`, not `ConvertItemType(0)`. It used the next class, and the number for any class is another one since patch 3.0.0.
+- Random items of the class equipment (patch 3.0.0) are written with `ITEM_TYPE_EQUIPMENT`.
+
 ## [v6.1.2] - 2026-10-17
 
 ### Changed

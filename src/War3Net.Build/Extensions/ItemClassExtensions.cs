@@ -13,6 +13,7 @@
                 ItemClass.Purchasable => ItemTypeName.Purchasable,
                 ItemClass.Campaign => ItemTypeName.Campaign,
                 ItemClass.Miscellaneous => ItemTypeName.Miscellaneous,
+                ItemClass.Equipment => ItemTypeName.Equipment,
                 ItemClass.Any => ItemTypeName.Any,
 
                 _ => throw new InvalidEnumArgumentException(nameof(itemClass), (int)itemClass, typeof(ItemClass)),
@@ -29,6 +30,7 @@
             internal const string Purchasable = "ITEM_TYPE_PURCHASABLE";
             internal const string Campaign = "ITEM_TYPE_CAMPAIGN";
             internal const string Miscellaneous = "ITEM_TYPE_MISCELLANEOUS";
+            internal const string Equipment = "ITEM_TYPE_EQUIPMENT";
             internal const string Any = "ITEM_TYPE_ANY";
         }
     }
