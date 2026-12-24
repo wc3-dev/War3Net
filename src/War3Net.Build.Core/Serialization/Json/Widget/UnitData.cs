@@ -64,7 +64,7 @@
                 AbilityData.Add(element.GetModifiedAbilityData(formatVersion, subVersion, useNewFormat));
             }
 
-            var randomDataMode = jsonElement.GetInt32<RandomUnitDataMode>(nameof(RandomDataMode));
+            var randomDataMode = jsonElement.GetInt32Raw<RandomUnitDataMode>(nameof(RandomDataMode));
             RandomData = randomDataMode switch
             {
                 RandomUnitDataMode.Any => jsonElement.GetProperty(nameof(RandomData)).GetRandomUnitNeutral(formatVersion, subVersion, useNewFormat),
@@ -72,6 +72,11 @@
                 RandomUnitDataMode.CustomTable => jsonElement.GetProperty(nameof(RandomData)).GetRandomUnitCustomTable(formatVersion, subVersion, useNewFormat),
                 _ => null,
             };
+
+            if (RandomData is null)
+            {
+                _randomDataModeWithoutData = randomDataMode;
+            }
 
             if (formatVersion > MapWidgetsFormatVersion.v6 && subVersion > MapWidgetsSubVersion.v7)
             {

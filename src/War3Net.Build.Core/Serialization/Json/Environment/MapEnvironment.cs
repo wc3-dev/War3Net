@@ -21,12 +21,12 @@
 
             foreach (var element in jsonElement.EnumerateArray(nameof(TerrainTypes)))
             {
-                TerrainTypes.Add(element.GetInt32<TerrainType>());
+                TerrainTypes.Add(element.GetInt32Raw<TerrainType>());
             }
 
             foreach (var element in jsonElement.EnumerateArray(nameof(CliffTypes)))
             {
-                CliffTypes.Add(element.GetInt32<CliffType>());
+                CliffTypes.Add(element.GetInt32Raw<CliffType>());
             }
 
             Width = jsonElement.GetUInt32(nameof(Width)) - 1;

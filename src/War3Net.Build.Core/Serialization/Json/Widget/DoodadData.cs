@@ -28,7 +28,7 @@
 
             if (formatVersion > MapWidgetsFormatVersion.v6)
             {
-                State = jsonElement.GetByte<DoodadState>(nameof(State));
+                State = jsonElement.GetByteRaw<DoodadState>(nameof(State));
             }
 
             Life = jsonElement.GetByte(nameof(Life));

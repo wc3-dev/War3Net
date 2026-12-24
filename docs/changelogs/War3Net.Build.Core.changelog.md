@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A placed random item (`iDNR`) has its own class, where it had the next one: `Charged` for a permanent item, `Permanent` for one of any class. A miscellaneous one, or one with a number that has no name, no longer keeps `war3mapUnits.doo` from being read.
 - A `war3map.w3i` of format 39 that was saved by a World Editor build before 6140 can be read, such as those of the campaign maps of patch 2.0.4. Its players have no HUD race, and get `PlayerRaceHud.Selectable`.
 - A `war3map.w3s` with a sound whose `Unk5` is empty and whose `Unk4` is not 0 can be read. The text `Unk5` is before the number `Unk4` in the file, and always there.
+- A number without a name no longer keeps a file from being read, and is written back: `RandomUnitDataMode` (such a unit has no random data), `DoodadState`, `CliffType` and `TerrainType`.
 
 ## [v6.1.2] - 2026-10-17
 

@@ -21,13 +21,13 @@
             nint terrainTypeCount = reader.ReadInt32();
             for (nint i = 0; i < terrainTypeCount; i++)
             {
-                TerrainTypes.Add(reader.ReadInt32<TerrainType>());
+                TerrainTypes.Add((TerrainType)reader.ReadInt32());
             }
 
             nint cliffTypeCount = reader.ReadInt32();
             for (nint i = 0; i < cliffTypeCount; i++)
             {
-                CliffTypes.Add(reader.ReadInt32<CliffType>());
+                CliffTypes.Add((CliffType)reader.ReadInt32());
             }
 
             Width = reader.ReadUInt32() - 1;

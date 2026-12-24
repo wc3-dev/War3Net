@@ -48,6 +48,28 @@
         }
 
         /// <summary>
+        /// The number 641 is from ten units of the melee map (4)Roundabout. World Editor 3.0.1 keeps it, and any other number it does not know.
+        /// </summary>
+        [DataTestMethod]
+        [DataRow(641)]
+        [DataRow(3)]
+        [DataRow(-1)]
+        [DataRow(-7)]
+        public void TestAnUnknownRandomDataModeHasNoDataAndIsKept(int randomDataMode)
+        {
+            var mapUnits = SerializationTestHelper<MapUnits>.AssertRoundTrip(TwoUnits(randomDataMode));
+
+            var unit = mapUnits.Units[0];
+            Assert.IsNull(unit.RandomData);
+            Assert.AreEqual((RandomUnitDataMode)randomDataMode, unit.RandomDataMode);
+            Assert.AreEqual(14, unit.CreationNumber);
+            Assert.AreEqual(15, mapUnits.Units[1].CreationNumber);
+
+            unit.RandomData = new RandomUnitAny();
+            Assert.AreEqual(RandomUnitDataMode.Any, unit.RandomDataMode);
+        }
+
+        /// <summary>
         /// A file with two gold mines, the first of them with the given random data.
         /// </summary>
         private static byte[] TwoUnits(int randomDataMode, params byte[] randomData)

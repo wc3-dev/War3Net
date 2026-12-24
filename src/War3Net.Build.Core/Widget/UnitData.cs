@@ -2,6 +2,8 @@
 {
     public sealed partial class UnitData : WidgetData
     {
+        private RandomUnitDataMode _randomDataModeWithoutData = RandomUnitDataMode.None;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="UnitData"/> class.
         /// </summary>
@@ -70,12 +72,16 @@
 
         public List<ModifiedAbilityData> AbilityData { get; init; } = new();
 
+        /// <summary>
+        /// The type of <see cref="RandomData"/>. Without data it is <see cref="RandomUnitDataMode.None"/>, or the number that was read when that has no name:
+        /// World Editor takes such a unit to have no random data too, and keeps the number.
+        /// </summary>
         public RandomUnitDataMode RandomDataMode => RandomData switch
         {
             RandomUnitAny => RandomUnitDataMode.Any,
             RandomUnitGlobalTable => RandomUnitDataMode.GlobalTable,
             RandomUnitCustomTable => RandomUnitDataMode.CustomTable,
-            _ => RandomUnitDataMode.None,
+            _ => _randomDataModeWithoutData,
         };
 
         public RandomUnitData? RandomData { get; set; }

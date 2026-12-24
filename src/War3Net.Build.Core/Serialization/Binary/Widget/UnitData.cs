@@ -65,7 +65,7 @@
                 AbilityData.Add(reader.ReadModifiedAbilityData(formatVersion, subVersion, useNewFormat));
             }
 
-            var randomDataMode = reader.ReadInt32<RandomUnitDataMode>();
+            var randomDataMode = (RandomUnitDataMode)reader.ReadInt32();
             RandomData = randomDataMode switch
             {
                 RandomUnitDataMode.Any => reader.ReadRandomUnitNeutral(formatVersion, subVersion, useNewFormat),
@@ -73,6 +73,11 @@
                 RandomUnitDataMode.CustomTable => reader.ReadRandomUnitCustomTable(formatVersion, subVersion, useNewFormat),
                 _ => null,
             };
+
+            if (RandomData is null)
+            {
+                _randomDataModeWithoutData = randomDataMode;
+            }
 
             if (formatVersion > MapWidgetsFormatVersion.v6 && subVersion > MapWidgetsSubVersion.v7)
             {

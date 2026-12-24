@@ -26,7 +26,7 @@
 
             if (formatVersion > MapWidgetsFormatVersion.v6)
             {
-                State = reader.ReadByte<DoodadState>();
+                State = (DoodadState)reader.ReadByte();
             }
 
             Life = reader.ReadByte();

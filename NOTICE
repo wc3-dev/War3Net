@@ -29,6 +29,7 @@ src/War3Net.Build.Core/Info/GameDataVersion.cs
 src/War3Net.Build.Core/Info/PlayerData.cs
 src/War3Net.Build.Core/Providers/RandomItemProvider.cs
 src/War3Net.Build.Core/Serialization/Binary/Audio/Sound.cs
+src/War3Net.Build.Core/Serialization/Binary/Environment/MapEnvironment.cs
 src/War3Net.Build.Core/Serialization/Binary/Info/MapInfo.cs
 src/War3Net.Build.Core/Serialization/Binary/Info/PlayerData.cs
 src/War3Net.Build.Core/Serialization/Binary/Object/AbilityObjectData.cs
@@ -40,15 +41,21 @@ src/War3Net.Build.Core/Serialization/Binary/Object/ObjectData.cs
 src/War3Net.Build.Core/Serialization/Binary/Object/ObjectDataModification.cs
 src/War3Net.Build.Core/Serialization/Binary/Object/UnitObjectData.cs
 src/War3Net.Build.Core/Serialization/Binary/Object/UpgradeObjectData.cs
+src/War3Net.Build.Core/Serialization/Binary/Widget/DoodadData.cs
 src/War3Net.Build.Core/Serialization/Binary/Widget/RandomUnitAny.cs
+src/War3Net.Build.Core/Serialization/Binary/Widget/UnitData.cs
 src/War3Net.Build.Core/Serialization/Json/Audio/Sound.cs
+src/War3Net.Build.Core/Serialization/Json/Environment/MapEnvironment.cs
 src/War3Net.Build.Core/Serialization/Json/Info/MapInfo.cs
 src/War3Net.Build.Core/Serialization/Json/Info/PlayerData.cs
+src/War3Net.Build.Core/Serialization/Json/Widget/DoodadData.cs
 src/War3Net.Build.Core/Serialization/Json/Widget/RandomUnitAny.cs
+src/War3Net.Build.Core/Serialization/Json/Widget/UnitData.cs
 src/War3Net.Build.Core/Serialization/Text/Script/TriggerString.cs
 src/War3Net.Build.Core/Serialization/Text/Script/TriggerStrings.cs
 src/War3Net.Build.Core/War3Net.Build.Core.csproj
 src/War3Net.Build.Core/Widget/ItemClass.cs
+src/War3Net.Build.Core/Widget/UnitData.cs
 src/War3Net.Build/Extensions/ItemClassExtensions.cs
 src/War3Net.Build/MapScriptBuilder.cs
 src/War3Net.Build/MapScriptBuilder/Constants/NativeName.cs
@@ -63,6 +70,7 @@ src/War3Net.IO.Mpq/War3Net.IO.Mpq.csproj
 src/War3Net.IO.Slk/SylkParser.cs
 src/War3Net.IO.Slk/War3Net.IO.Slk.csproj
 tests/War3Net.Build.Core.Tests/Audio/MapSoundsRoundTripTests.cs
+tests/War3Net.Build.Core.Tests/Environment/MapEnvironmentRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/GlobalUsings.cs
 tests/War3Net.Build.Core.Tests/Info/GameDataVersionTests.cs
 tests/War3Net.Build.Core.Tests/Info/MapInfoRoundTripTests.cs
@@ -70,6 +78,7 @@ tests/War3Net.Build.Core.Tests/Object/ObjectDataRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/Providers/RandomItemProviderTests.cs
 tests/War3Net.Build.Core.Tests/Script/TriggerStringsRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/SerializationTestHelper.cs
+tests/War3Net.Build.Core.Tests/Widget/MapDoodadsRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/Widget/MapUnitsRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/Widget/MapUnitsTests.cs
 tests/War3Net.Build.Tests/GlobalUsings.cs
