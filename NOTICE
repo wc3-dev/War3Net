@@ -20,6 +20,7 @@ docs/changelogs/War3Net.IO.Mpq.changelog.md
 docs/changelogs/War3Net.IO.Slk.changelog.md
 nuget.config
 src/Directory.Build.props
+src/War3Net.Build.Core/Audio/Sound.cs
 src/War3Net.Build.Core/Extensions/BinaryReaderExtensions.cs
 src/War3Net.Build.Core/Extensions/BinaryWriterExtensions.cs
 src/War3Net.Build.Core/Extensions/JsonElementExtensions.cs
@@ -27,6 +28,7 @@ src/War3Net.Build.Core/Extensions/Utf8JsonWriterExtensions.cs
 src/War3Net.Build.Core/Info/GameDataVersion.cs
 src/War3Net.Build.Core/Info/PlayerData.cs
 src/War3Net.Build.Core/Providers/RandomItemProvider.cs
+src/War3Net.Build.Core/Serialization/Binary/Audio/Sound.cs
 src/War3Net.Build.Core/Serialization/Binary/Info/MapInfo.cs
 src/War3Net.Build.Core/Serialization/Binary/Info/PlayerData.cs
 src/War3Net.Build.Core/Serialization/Binary/Object/AbilityObjectData.cs
@@ -39,6 +41,7 @@ src/War3Net.Build.Core/Serialization/Binary/Object/ObjectDataModification.cs
 src/War3Net.Build.Core/Serialization/Binary/Object/UnitObjectData.cs
 src/War3Net.Build.Core/Serialization/Binary/Object/UpgradeObjectData.cs
 src/War3Net.Build.Core/Serialization/Binary/Widget/RandomUnitAny.cs
+src/War3Net.Build.Core/Serialization/Json/Audio/Sound.cs
 src/War3Net.Build.Core/Serialization/Json/Info/MapInfo.cs
 src/War3Net.Build.Core/Serialization/Json/Info/PlayerData.cs
 src/War3Net.Build.Core/Serialization/Json/Widget/RandomUnitAny.cs
@@ -59,6 +62,7 @@ src/War3Net.IO.Mpq/MpqHeader.cs
 src/War3Net.IO.Mpq/War3Net.IO.Mpq.csproj
 src/War3Net.IO.Slk/SylkParser.cs
 src/War3Net.IO.Slk/War3Net.IO.Slk.csproj
+tests/War3Net.Build.Core.Tests/Audio/MapSoundsRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/GlobalUsings.cs
 tests/War3Net.Build.Core.Tests/Info/GameDataVersionTests.cs
 tests/War3Net.Build.Core.Tests/Info/MapInfoRoundTripTests.cs

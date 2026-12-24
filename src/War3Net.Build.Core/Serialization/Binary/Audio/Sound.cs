@@ -42,14 +42,8 @@
                 DialogueTextKey = reader.ReadInt32();
                 Unk2 = reader.ReadChars();
                 DialogueSpeakerNameKey = reader.ReadInt32();
-
+                Unk5 = reader.ReadChars();
                 Unk4 = reader.ReadInt32();
-                if (Unk4 != 0)
-                {
-                    Unk5 = reader.ReadChars();
-                }
-
-                Unk6 = reader.ReadChars();
                 Unk7 = reader.ReadChars();
                 FacialAnimationLabel = reader.ReadChars();
                 FacialAnimationGroupLabel = reader.ReadChars();
@@ -94,14 +88,8 @@
                 writer.Write(DialogueTextKey);
                 writer.WriteString(Unk2);
                 writer.Write(DialogueSpeakerNameKey);
-
+                writer.WriteString(Unk5);
                 writer.Write(Unk4);
-                if (Unk4 != 0)
-                {
-                    writer.WriteString(Unk5);
-                }
-
-                writer.WriteString(Unk6);
                 writer.WriteString(Unk7);
                 writer.WriteString(FacialAnimationLabel);
                 writer.WriteString(FacialAnimationGroupLabel);

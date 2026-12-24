@@ -39,14 +39,8 @@
                 DialogueTextKey = jsonElement.GetInt32(nameof(DialogueTextKey));
                 Unk2 = jsonElement.GetString(nameof(Unk2));
                 DialogueSpeakerNameKey = jsonElement.GetInt32(nameof(DialogueSpeakerNameKey));
-
+                Unk5 = jsonElement.GetString(nameof(Unk5));
                 Unk4 = jsonElement.GetInt32(nameof(Unk4));
-                if (Unk4 != 0)
-                {
-                    Unk5 = jsonElement.GetString(nameof(Unk5));
-                }
-
-                Unk6 = jsonElement.GetString(nameof(Unk6));
                 Unk7 = jsonElement.GetString(nameof(Unk7));
                 FacialAnimationLabel = jsonElement.GetString(nameof(FacialAnimationLabel));
                 FacialAnimationGroupLabel = jsonElement.GetString(nameof(FacialAnimationGroupLabel));
@@ -93,14 +87,8 @@
                 writer.WriteNumber(nameof(DialogueTextKey), DialogueTextKey);
                 writer.WriteString(nameof(Unk2), Unk2);
                 writer.WriteNumber(nameof(DialogueSpeakerNameKey), DialogueSpeakerNameKey);
-
+                writer.WriteString(nameof(Unk5), Unk5);
                 writer.WriteNumber(nameof(Unk4), Unk4);
-                if (Unk4 != 0)
-                {
-                    writer.WriteString(nameof(Unk5), Unk5);
-                }
-
-                writer.WriteString(nameof(Unk6), Unk6);
                 writer.WriteString(nameof(Unk7), Unk7);
                 writer.WriteString(nameof(FacialAnimationLabel), FacialAnimationLabel);
                 writer.WriteString(nameof(FacialAnimationGroupLabel), FacialAnimationGroupLabel);

@@ -56,12 +56,11 @@
 
         public int DialogueSpeakerNameKey { get; set; }
 
-        public int Unk4 { get; set; }
-
         public string Unk5 { get; set; }
 
-        public string Unk6 { get; set; }
+        public int Unk4 { get; set; }
 
+        // the id of a unit, or empty
         public string Unk7 { get; set; }
 
         public string FacialAnimationLabel { get; set; }
