@@ -179,7 +179,7 @@
 
             foreach (var element in jsonElement.EnumerateArray(nameof(Players)))
             {
-                Players.Add(element.GetPlayerData(FormatVersion));
+                Players.Add(element.GetPlayerData(FormatVersion, EditorVersion));
             }
 
             foreach (var element in jsonElement.EnumerateArray(nameof(Forces)))
@@ -390,7 +390,7 @@
             writer.WriteStartArray(nameof(Players));
             foreach (var player in Players)
             {
-                writer.Write(player, options, FormatVersion);
+                writer.Write(player, options, FormatVersion, EditorVersion);
             }
 
             writer.WriteEndArray();

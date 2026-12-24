@@ -2,19 +2,19 @@
 {
     public sealed partial class PlayerData
     {
-        internal PlayerData(BinaryReader reader, MapInfoFormatVersion formatVersion)
+        internal PlayerData(BinaryReader reader, MapInfoFormatVersion formatVersion, EditorVersion editorVersion)
         {
-            ReadFrom(reader, formatVersion);
+            ReadFrom(reader, formatVersion, editorVersion);
         }
 
-        internal void ReadFrom(BinaryReader reader, MapInfoFormatVersion formatVersion)
+        internal void ReadFrom(BinaryReader reader, MapInfoFormatVersion formatVersion, EditorVersion editorVersion)
         {
             Id = reader.ReadInt32();
             Controller = reader.ReadInt32<PlayerController>();
             Race = reader.ReadInt32<PlayerRace>();
             if (formatVersion >= MapInfoFormatVersion.v39)
             {
-                RaceHud = (PlayerRaceHud)reader.ReadInt32();
+                RaceHud = editorVersion >= EditorVersion.v6140 ? (PlayerRaceHud)reader.ReadInt32() : PlayerRaceHud.Selectable;
             }
 
             Flags = reader.ReadInt32<PlayerFlags>();
@@ -35,12 +35,12 @@
             }
         }
 
-        internal void WriteTo(BinaryWriter writer, MapInfoFormatVersion formatVersion)
+        internal void WriteTo(BinaryWriter writer, MapInfoFormatVersion formatVersion, EditorVersion editorVersion)
         {
             writer.Write(Id);
             writer.Write((int)Controller);
             writer.Write((int)Race);
-            if (formatVersion >= MapInfoFormatVersion.v39)
+            if (formatVersion >= MapInfoFormatVersion.v39 && editorVersion >= EditorVersion.v6140)
             {
                 writer.Write((int)RaceHud);
             }

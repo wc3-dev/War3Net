@@ -60,7 +60,9 @@ namespace War3Net.Build.Extensions
 
         public static void Write(this BinaryWriter writer, MapInfo mapInfo) => mapInfo.WriteTo(writer);
 
-        public static void Write(this BinaryWriter writer, PlayerData playerData, MapInfoFormatVersion formatVersion) => playerData.WriteTo(writer, formatVersion);
+        public static void Write(this BinaryWriter writer, PlayerData playerData, MapInfoFormatVersion formatVersion) => playerData.WriteTo(writer, formatVersion, EditorVersion.v7000);
+
+        public static void Write(this BinaryWriter writer, PlayerData playerData, MapInfoFormatVersion formatVersion, EditorVersion editorVersion) => playerData.WriteTo(writer, formatVersion, editorVersion);
 
         public static void Write(this BinaryWriter writer, ForceData forceData, MapInfoFormatVersion formatVersion) => forceData.WriteTo(writer, formatVersion);
 

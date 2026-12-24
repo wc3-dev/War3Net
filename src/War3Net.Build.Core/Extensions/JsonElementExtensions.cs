@@ -95,7 +95,9 @@ namespace War3Net.Build.Extensions
 
         public static MapInfo GetMapInfo(this JsonElement jsonElement) => new MapInfo(jsonElement);
 
-        public static PlayerData GetPlayerData(this JsonElement jsonElement, MapInfoFormatVersion formatVersion) => new PlayerData(jsonElement, formatVersion);
+        public static PlayerData GetPlayerData(this JsonElement jsonElement, MapInfoFormatVersion formatVersion) => new PlayerData(jsonElement, formatVersion, EditorVersion.v7000);
+
+        public static PlayerData GetPlayerData(this JsonElement jsonElement, MapInfoFormatVersion formatVersion, EditorVersion editorVersion) => new PlayerData(jsonElement, formatVersion, editorVersion);
 
         public static ForceData GetForceData(this JsonElement jsonElement, MapInfoFormatVersion formatVersion) => new ForceData(jsonElement, formatVersion);
 

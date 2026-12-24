@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added `GameDataVersion.ForsakenKingdom`, a name for the value 2 that `GameDataVersion.Unset` has. `Unset` is still the name that is written to JSON as a string and returned by `ToString`.
 - Added `ItemClass.Equipment`, introduced in patch 3.0.0. `RandomItemProvider` knows it by the letter `p`, as in `YpI1`.
+- Added overloads of `ReadPlayerData`, `GetPlayerData` and `Write` for `PlayerData` that take the map's `EditorVersion`. Those without it are for maps of patch 3.0.0.
 
 ### Changed
 
@@ -24,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - An object data file that is read and written back unchanged comes back byte for byte. A string value that is not valid UTF-8 is still read with replacement characters, but its bytes are written back while the value is unchanged. Bytes after the two tables, such as a third, empty table that some tools write, are written back.
 - A trigger strings file (`.wts`) that is read and written back unchanged comes back byte for byte: its byte order mark, its line break (CRLF, LF or CR) and whether its last line ends with one are kept. The lines of a value or comment are written with the file's line break too, where they were always written with CRLF. A new `TriggerStrings` is written with the writer's line break and no byte order mark of its own, as before.
 - A placed random item (`iDNR`) has its own class, where it had the next one: `Charged` for a permanent item, `Permanent` for one of any class. A miscellaneous one, or one with a number that has no name, no longer keeps `war3mapUnits.doo` from being read.
+- A `war3map.w3i` of format 39 that was saved by a World Editor build before 6140 can be read, such as those of the campaign maps of patch 2.0.4. Its players have no HUD race, and get `PlayerRaceHud.Selectable`.
 
 ## [v6.1.2] - 2026-10-17
 

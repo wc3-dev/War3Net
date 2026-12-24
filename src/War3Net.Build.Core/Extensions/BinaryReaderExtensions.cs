@@ -60,7 +60,9 @@ namespace War3Net.Build.Extensions
 
         public static MapInfo ReadMapInfo(this BinaryReader reader) => new MapInfo(reader);
 
-        public static PlayerData ReadPlayerData(this BinaryReader reader, MapInfoFormatVersion formatVersion) => new PlayerData(reader, formatVersion);
+        public static PlayerData ReadPlayerData(this BinaryReader reader, MapInfoFormatVersion formatVersion) => new PlayerData(reader, formatVersion, EditorVersion.v7000);
+
+        public static PlayerData ReadPlayerData(this BinaryReader reader, MapInfoFormatVersion formatVersion, EditorVersion editorVersion) => new PlayerData(reader, formatVersion, editorVersion);
 
         public static ForceData ReadForceData(this BinaryReader reader, MapInfoFormatVersion formatVersion) => new ForceData(reader, formatVersion);
 

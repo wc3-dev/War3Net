@@ -159,7 +159,9 @@ namespace War3Net.Build.Extensions
 
         public static void Write(this Utf8JsonWriter writer, MapInfo mapInfo, JsonSerializerOptions options) => mapInfo.WriteTo(writer, options);
 
-        public static void Write(this Utf8JsonWriter writer, PlayerData playerData, JsonSerializerOptions options, MapInfoFormatVersion formatVersion) => playerData.WriteTo(writer, options, formatVersion);
+        public static void Write(this Utf8JsonWriter writer, PlayerData playerData, JsonSerializerOptions options, MapInfoFormatVersion formatVersion) => playerData.WriteTo(writer, options, formatVersion, EditorVersion.v7000);
+
+        public static void Write(this Utf8JsonWriter writer, PlayerData playerData, JsonSerializerOptions options, MapInfoFormatVersion formatVersion, EditorVersion editorVersion) => playerData.WriteTo(writer, options, formatVersion, editorVersion);
 
         public static void Write(this Utf8JsonWriter writer, ForceData forceData, JsonSerializerOptions options, MapInfoFormatVersion formatVersion) => forceData.WriteTo(writer, options, formatVersion);
 

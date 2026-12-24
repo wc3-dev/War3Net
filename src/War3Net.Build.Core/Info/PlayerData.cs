@@ -27,7 +27,10 @@
 
         public PlayerRace Race { get; set; }
 
-        /// <summary>Introduced in patch 3.0.0.</summary>
+        /// <summary>
+        /// Introduced in patch 3.0.0. World Editor builds before 6140 saved maps of format 39 without it.
+        /// The players of such a map get <see cref="PlayerRaceHud.Selectable"/>, as in World Editor.
+        /// </summary>
         public PlayerRaceHud RaceHud { get; set; }
 
         public PlayerFlags Flags { get; set; }

@@ -2,24 +2,24 @@
 {
     public sealed partial class PlayerData
     {
-        internal PlayerData(JsonElement jsonElement, MapInfoFormatVersion formatVersion)
+        internal PlayerData(JsonElement jsonElement, MapInfoFormatVersion formatVersion, EditorVersion editorVersion)
         {
-            GetFrom(jsonElement, formatVersion);
+            GetFrom(jsonElement, formatVersion, editorVersion);
         }
 
-        internal PlayerData(ref Utf8JsonReader reader, MapInfoFormatVersion formatVersion)
+        internal PlayerData(ref Utf8JsonReader reader, MapInfoFormatVersion formatVersion, EditorVersion editorVersion)
         {
-            ReadFrom(ref reader, formatVersion);
+            ReadFrom(ref reader, formatVersion, editorVersion);
         }
 
-        internal void GetFrom(JsonElement jsonElement, MapInfoFormatVersion formatVersion)
+        internal void GetFrom(JsonElement jsonElement, MapInfoFormatVersion formatVersion, EditorVersion editorVersion)
         {
             Id = jsonElement.GetInt32(nameof(Id));
             Controller = jsonElement.GetInt32<PlayerController>(nameof(Controller));
             Race = jsonElement.GetInt32<PlayerRace>(nameof(Race));
             if (formatVersion >= MapInfoFormatVersion.v39)
             {
-                RaceHud = jsonElement.GetInt32Raw<PlayerRaceHud>(nameof(RaceHud));
+                RaceHud = editorVersion >= EditorVersion.v6140 ? jsonElement.GetInt32Raw<PlayerRaceHud>(nameof(RaceHud)) : PlayerRaceHud.Selectable;
             }
 
             Flags = jsonElement.GetInt32<PlayerFlags>(nameof(Flags));
@@ -40,19 +40,19 @@
             }
         }
 
-        internal void ReadFrom(ref Utf8JsonReader reader, MapInfoFormatVersion formatVersion)
+        internal void ReadFrom(ref Utf8JsonReader reader, MapInfoFormatVersion formatVersion, EditorVersion editorVersion)
         {
-            GetFrom(JsonDocument.ParseValue(ref reader).RootElement, formatVersion);
+            GetFrom(JsonDocument.ParseValue(ref reader).RootElement, formatVersion, editorVersion);
         }
 
-        internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options, MapInfoFormatVersion formatVersion)
+        internal void WriteTo(Utf8JsonWriter writer, JsonSerializerOptions options, MapInfoFormatVersion formatVersion, EditorVersion editorVersion)
         {
             writer.WriteStartObject();
 
             writer.WriteNumber(nameof(Id), Id);
             writer.WriteObject(nameof(Controller), Controller, options);
             writer.WriteObject(nameof(Race), Race, options);
-            if (formatVersion >= MapInfoFormatVersion.v39)
+            if (formatVersion >= MapInfoFormatVersion.v39 && editorVersion >= EditorVersion.v6140)
             {
                 writer.WriteObject(nameof(RaceHud), RaceHud, options);
             }

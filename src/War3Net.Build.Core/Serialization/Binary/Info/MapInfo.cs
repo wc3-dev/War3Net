@@ -174,7 +174,7 @@
             nint playerDataCount = reader.ReadInt32();
             for (nint i = 0; i < playerDataCount; i++)
             {
-                Players.Add(reader.ReadPlayerData(FormatVersion));
+                Players.Add(reader.ReadPlayerData(FormatVersion, EditorVersion));
             }
 
             nint forceDataCount = reader.ReadInt32();
@@ -423,7 +423,7 @@
             writer.Write(Players.Count);
             foreach (var player in Players)
             {
-                writer.Write(player, FormatVersion);
+                writer.Write(player, FormatVersion, EditorVersion);
             }
 
             writer.Write(Forces.Count);
