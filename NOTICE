@@ -28,6 +28,7 @@ src/War3Net.Build.Core/Extensions/Utf8JsonWriterExtensions.cs
 src/War3Net.Build.Core/Info/GameDataVersion.cs
 src/War3Net.Build.Core/Info/PlayerData.cs
 src/War3Net.Build.Core/Providers/RandomItemProvider.cs
+src/War3Net.Build.Core/Script/DeletedTriggerItem.cs
 src/War3Net.Build.Core/Serialization/Binary/Audio/Sound.cs
 src/War3Net.Build.Core/Serialization/Binary/Environment/MapEnvironment.cs
 src/War3Net.Build.Core/Serialization/Binary/Info/MapInfo.cs
@@ -76,6 +77,7 @@ tests/War3Net.Build.Core.Tests/Info/GameDataVersionTests.cs
 tests/War3Net.Build.Core.Tests/Info/MapInfoRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/Object/ObjectDataRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/Providers/RandomItemProviderTests.cs
+tests/War3Net.Build.Core.Tests/Script/MapTriggersRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/Script/TriggerStringsRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/SerializationTestHelper.cs
 tests/War3Net.Build.Core.Tests/Widget/MapDoodadsRoundTripTests.cs
