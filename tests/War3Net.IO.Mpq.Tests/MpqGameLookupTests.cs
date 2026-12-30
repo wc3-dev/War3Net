@@ -109,6 +109,60 @@ namespace War3Net.IO.Mpq.Tests
             Assert.IsFalse(rebuilt.FileExists(junk));
         }
 
+        [TestMethod]
+        [DataRow("war3mapImported\\F\u00e4rg.txt")]
+        [DataRow("\u82f1\u96c4.mdx")]
+        [DataRow("\U0001f600.txt")]
+        public void TestFileWithoutAnAsciiNameIsFound(string name)
+        {
+            using var archive = Reopened(File(name));
+
+            Assert.IsTrue(archive.FileExists(name));
+            Assert.AreEqual(0, archive.MoveMisplacedFiles(new[] { name }));
+
+            // Its key comes from its name too.
+            var secret = File(name);
+            secret.TargetFlags = MpqFileFlags.Exists | MpqFileFlags.CompressedMulti | MpqFileFlags.Encrypted;
+            using var encrypted = Reopened(secret);
+            CollectionAssert.AreEqual(new byte[] { 1, 2, 3 }, Read(encrypted, name));
+        }
+
+        // Under the hash that World Editor 3.0.1 wrote for the name, and the one that War3Net 6.0.3 did.
+        [TestMethod]
+        [DataRow(0x3477aa6703304064UL)]
+        [DataRow(0xce79c5e3cd2b9b20UL)]
+        public void TestMisplacedFileIsMovedToWhereTheGameLooks(ulong hash)
+        {
+            const string name = "war3mapImported\\F\u00e4rg.txt";
+            for (var slot = 0u; slot < TableSize; slot++)
+            {
+                using var archive = Reopened(MpqFile.New(new MemoryStream(new byte[] { 1, 2, 3 }), new MpqHash(hash, MpqLocale.Neutral, 0, Mask), slot, 0));
+                Assert.IsFalse(archive.FileExists(name));
+
+                Assert.AreEqual(0, archive.MoveMisplacedFiles(new[] { "a.txt", "\u00e4.txt" }));
+                Assert.AreEqual(1, archive.MoveMisplacedFiles(new[] { "a.txt", name }));
+
+                Assert.AreEqual(name, archive[0].FileName);
+                Assert.AreEqual((int)MpqHash.GetIndex(name, Mask), archive.FindHashIndex(name, MpqLocale.Neutral));
+                Assert.AreEqual(1, archive.EnumerateHashes().Count());
+                CollectionAssert.AreEqual(new byte[] { 1, 2, 3 }, Read(archive, name));
+
+                using var stream = new MemoryStream();
+                new MpqArchiveBuilder(archive).SaveTo(stream, Options(), leaveOpen: true);
+                stream.Position = 0;
+                using var rebuilt = MpqArchive.Open(stream);
+                CollectionAssert.AreEqual(new byte[] { 1, 2, 3 }, Read(rebuilt, name));
+            }
+        }
+
+        private static byte[] Read(MpqArchive archive, string name)
+        {
+            using var stream = archive.OpenFile(name);
+            using var bytes = new MemoryStream();
+            stream.CopyTo(bytes);
+            return bytes.ToArray();
+        }
+
         private static MpqArchiveCreateOptions Options() => new()
         {
             BlockSize = 3,

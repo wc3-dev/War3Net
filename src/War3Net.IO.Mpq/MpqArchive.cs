@@ -682,6 +682,18 @@
         }
 
         /// <summary>
+        /// Moves files that World Editor does not find by their name to where it looks for them, in this <see cref="MpqArchive"/> in memory, and
+        /// sets their <see cref="MpqEntry.FileName"/>. World Editor writes a file whose name is not ASCII under another hash than the one
+        /// it looks for, and so did War3Net up to 6.0.3. Encrypted files stay where they are, as their key is not known.
+        /// </summary>
+        /// <param name="fileNames">The names of files that may be in the archive.</param>
+        /// <returns>The amount of files that were moved.</returns>
+        public int MoveMisplacedFiles(IEnumerable<string> fileNames)
+        {
+            return fileNames.Sum(MoveMisplacedFile);
+        }
+
+        /// <summary>
         /// Tries to find mpq entries corresponding to the given <paramref name="fileName"/>.
         /// </summary>
         /// <param name="fileName">The name for which to check if a corresponding <see cref="MpqEntry"/> exists.</param>
@@ -816,11 +828,7 @@
         /// </summary>
         public int FindHashIndex(string fileName, MpqLocale locale)
         {
-            if (!StormBuffer.TryGetHashString(fileName, 0, out var home))
-            {
-                return -1;
-            }
-
+            var home = MpqHash.GetIndex(fileName);
             var mask = (uint)_hashTable.Size - 1;
             var name = fileName.GetStringHash();
             for (var step = 0u; step < _hashTable.Size; step++)
@@ -990,12 +998,49 @@
             return stream;
         }
 
+        private int MoveMisplacedFile(string fileName)
+        {
+            foreach (var misplacedName in StormBuffer.GetMisplacedNames(fileName))
+            {
+                if (GetHashEntries(fileName).Any())
+                {
+                    return 0;
+                }
+
+                var moved = 0;
+                for (var i = 0; i < _hashTable.Size; i++)
+                {
+                    var hash = _hashTable[i];
+                    if (hash.Name != misplacedName || hash.BlockIndex >= _blockTable.Size || _blockTable[hash.BlockIndex].IsEncrypted)
+                    {
+                        continue;
+                    }
+
+                    // Its own slot is free then, so there is always one.
+                    _hashTable[i] = MpqHash.DELETED;
+                    var index = MpqHash.GetIndex(fileName, _hashTable.Mask);
+                    while (!_hashTable[index].IsAvailable)
+                    {
+                        index = (index + 1) & _hashTable.Mask;
+                    }
+
+                    _hashTable[index] = new MpqHash(fileName, _hashTable.Mask, hash.Locale, hash.BlockIndex);
+                    _blockTable[hash.BlockIndex].FileName = fileName;
+                    moved++;
+                }
+
+                if (moved > 0)
+                {
+                    return moved;
+                }
+            }
+
+            return 0;
+        }
+
         private IEnumerable<MpqHash> GetHashEntries(string fileName)
         {
-            if (!StormBuffer.TryGetHashString(fileName, 0, out var index))
-            {
-                yield break;
-            }
+            var index = MpqHash.GetIndex(fileName);
 
             // As the game looks a file up: from the slot its name hashes to, forward to the first empty slot.
             var mask = _mpqHeader.HashTableSize - 1;

@@ -29,50 +29,56 @@
         private static uint[] Buffer => _stormBuffer.Value._buffer;
 
         /// <summary>
-        ///
+        /// Hashes a string as World Editor (3.0.1) does to find a file: by its bytes in UTF-8, with the ASCII letters as capitals and all others as they are.
         /// </summary>
         /// <param name="input">The input string for which a hash value should be generated.</param>
         /// <param name="offset">A key to generate different values for the same string. Values commonly used are 0, 0x100, 0x200, and 0x300.</param>
         /// <returns>A hashed value for the given <paramref name="input"/>.</returns>
         internal static uint HashString(string input, int offset)
         {
+            return HashValues(Encoding.UTF8.GetBytes(input).Select(b => (int)ToUpperAscii(b)), offset);
+        }
+
+        /// <summary>
+        /// Gets the hashes under which a file can be in an archive though World Editor does not look for it there: the one it
+        /// writes itself, which takes each byte as a signed one, and the one of War3Net 6.0.3 and earlier, by letters in place of bytes.
+        /// </summary>
+        /// <returns>The hashes as <see cref="MpqHash.Name"/> has them; none for a name in ASCII, which is the same for all.</returns>
+        internal static IEnumerable<ulong> GetMisplacedNames(string fileName)
+        {
+            if (fileName.All(c => c < 0x80))
+            {
+                yield break;
+            }
+
+            yield return Combine(Encoding.UTF8.GetBytes(fileName).Select(b => (int)(sbyte)ToUpperAscii(b)).ToList());
+
+            var letters = fileName.ToUpperInvariant().Select(c => (int)c).ToList();
+            if (letters.All(c => c < 0x200))
+            {
+                yield return Combine(letters);
+            }
+
+            static ulong Combine(List<int> values) => HashValues(values, 0x100) | ((ulong)HashValues(values, 0x200) << 32);
+        }
+
+        private static byte ToUpperAscii(byte b)
+        {
+            return b >= 'a' && b <= 'z' ? (byte)(b - 0x20) : b;
+        }
+
+        private static uint HashValues(IEnumerable<int> values, int offset)
+        {
             uint seed1 = 0x7fed7fed;
             var seed2 = 0xeeeeeeee;
 
-            foreach (var c in NormalizeString(input))
+            foreach (var val in values)
             {
-                var val = (int)c;
                 seed1 = Buffer[offset + val] ^ (seed1 + seed2);
                 seed2 = (uint)val + seed1 + seed2 + (seed2 << 5) + 3;
             }
 
             return seed1;
-        }
-
-        internal static bool TryGetHashString(string input, int offset, out uint hash)
-        {
-            hash = 0x7fed7fed; // seed1
-
-            // StormBuffer size is 0x500, offset can be 0, 0x100, 0x200, or 0x300, so characters' numerical value cannot be 0x200 or higher.
-            if (input.Any(c => c >= 0x200))
-            {
-                return false;
-            }
-
-            var seed2 = 0xeeeeeeee;
-            foreach (var c in NormalizeString(input))
-            {
-                var val = (int)c;
-                hash = Buffer[offset + val] ^ (hash + seed2);
-                seed2 = (uint)val + hash + seed2 + (seed2 << 5) + 3;
-            }
-
-            return true;
-        }
-
-        internal static string NormalizeString(string input)
-        {
-            return input.ToUpperInvariant();
         }
 
         internal static byte[] EncryptStream(Stream stream, uint seed1, int offset, int length)

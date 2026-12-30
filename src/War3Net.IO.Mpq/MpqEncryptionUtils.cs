@@ -15,8 +15,9 @@
         internal static bool CalculateEncryptionSeed(string? fileName, out uint encryptionSeed)
         {
             var name = fileName.GetFileName();
-            if (!string.IsNullOrEmpty(name) && StormBuffer.TryGetHashString(name, 0x300, out encryptionSeed))
+            if (!string.IsNullOrEmpty(name))
             {
+                encryptionSeed = StormBuffer.HashString(name, 0x300);
                 return true;
             }
 

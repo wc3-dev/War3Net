@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - `MpqArchive.Header` is public. `MpqArchive.GetHashTable` gives every slot of the hash table in order, empty and deleted ones too, and `MpqArchive.FindHashIndex` the slot the game finds a file in for a locale, or -1.
+- `MpqArchive.MoveMisplacedFiles` names files that World Editor does not find, as it or War3Net wrote them under another hash for a name that is not ASCII, and moves them to where it looks for them.
 
 ### Changed
 
@@ -17,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- A file name is hashed by its bytes in UTF-8, with only the ASCII letters as capitals, as World Editor looks files up. It was hashed by its letters, all of them as capitals, so a file whose name is not ASCII was not found, and a letter from U+0200 on threw an `ArgumentException`. Names in ASCII have the same hash as before.
 - An archive written after bytes before its header, such as World Editor's 512-byte HM3W block, has a header size of 32 and an archive size counted from the header. The header size was 32 minus the bytes before it, and the archive size counted them.
 - A file added with hash collisions gets a deleted entry in each empty slot from its home to its own. Only the slot after its home was marked, again and again.
 - A hash table entry whose block index is past the block table is no file, as the game sees it: `FileExists`, `OpenFile` and `FindHashIndex` step over it, and `MpqArchiveBuilder` leaves it out where it threw an `ArgumentOutOfRangeException`. `EnumerateHashes` does not yield it, so passing its `BlockIndex` to `this[int]`, as its remarks say, no longer throws.
