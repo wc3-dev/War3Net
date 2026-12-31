@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added `GameDataVersion.ForsakenKingdom`, a name for the value 2 that `GameDataVersion.Unset` has. `Unset` is still the name that is written to JSON as a string and returned by `ToString`.
 - Added `ItemClass.Equipment`, introduced in patch 3.0.0. `RandomItemProvider` knows it by the letter `p`, as in `YpI1`.
+- Added `WeatherType.AshenvaleHeavyRainSplash`, `AshenvaleLightRainSplash`, `LordaeronHeavyRainSplash` and `LordaeronLightRainSplash` (`RAhs`, `RAls`, `RLhs`, `RLls`). A `war3map.w3i` or `war3map.w3r` with one of them could not be read.
 - Added overloads of `ReadPlayerData`, `GetPlayerData` and `Write` for `PlayerData` that take the map's `EditorVersion`. Those without it are for maps of patch 3.0.0.
 
 ### Changed

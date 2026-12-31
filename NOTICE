@@ -72,6 +72,7 @@ src/War3Net.IO.Slk/SylkParser.cs
 src/War3Net.IO.Slk/War3Net.IO.Slk.csproj
 tests/War3Net.Build.Core.Tests/Audio/MapSoundsRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/Environment/MapEnvironmentRoundTripTests.cs
+tests/War3Net.Build.Core.Tests/Environment/MapRegionsRoundTripTests.cs
 tests/War3Net.Build.Core.Tests/GlobalUsings.cs
 tests/War3Net.Build.Core.Tests/Info/GameDataVersionTests.cs
 tests/War3Net.Build.Core.Tests/Info/MapInfoRoundTripTests.cs
